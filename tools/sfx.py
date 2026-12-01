@@ -135,6 +135,37 @@ def music_upbeat(seconds=60, bpm=118):
     return norm(out, 0.8)
 
 
+def music_mellow(seconds=60, bpm=82):
+    """Nhạc nền chậm, nhẹ: kick thưa, pad hợp âm dài, không snare/hat dồn.
+    Dùng cho phong cách sang trọng."""
+    n = int(seconds * SR)
+    out = np.zeros(n)
+    beat = 60 / bpm
+    chords = [(60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62)]  # C Am F G
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+
+    def place(sig, start):
+        s = int(start * SR)
+        if s >= n:
+            return
+        e = min(n, s + len(sig))
+        out[s:e] += sig[: e - s]
+
+    kick = impact(0.3) * 0.5
+    total_beats = int(seconds / beat)
+    for b in range(total_beats):
+        tb = b * beat
+        if b % 4 == 0:
+            place(kick, tb)
+        if b % 4 == 0:
+            chord = chords[(b // 4) % 4]
+            xc = t(beat * 4)
+            pad = sum(np.sin(2 * np.pi * hz(m) * xc) for m in chord)
+            pad = lowpass(pad, 1100) * env(len(xc), 0.08, 0.25) * 0.10
+            place(pad, tb)
+    return norm(out, 0.7)
+
+
 def shutter():
     """Tiếng chụp ảnh: 2 cú bấm cơ khí cách nhau 35 ms."""
     a = click(0.03)
@@ -196,6 +227,15 @@ def main():
     if not m.exists():
         save(m, music_upbeat())
         print("MUSIC", m.name)
+    for name, sig in {
+        "sang-trong": music_mellow(bpm=82),
+        "review": music_upbeat(bpm=100),
+        "nang-dong": music_upbeat(bpm=128),
+    }.items():
+        p = MUSIC_DIR / f"{name}.wav"
+        if not p.exists():
+            save(p, sig)
+            print("MUSIC", p.name)
 
 
 if __name__ == "__main__":

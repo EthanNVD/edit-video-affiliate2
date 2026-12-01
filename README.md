@@ -54,6 +54,15 @@ Chuyển thể từ video-shotcraft (Apache-2.0), viết lại cho video quay th
 Nhạc và SFX trong `assets/` được tạo bằng code (`tools/sfx.py`), không dính bản quyền.
 Muốn dùng nhạc khác: bỏ file `.wav` có giấy phép vào `assets/music/` và đổi `music.file` trong style.
 
+## Phong cách — mỗi video một kiểu
+
+Repo có 4 phong cách trong `styles/`, chọn bằng `"style"` trong `script.json`:
+`chot-don` (mặc định, bán nhanh), `sang-trong` (chậm, hàng cao cấp),
+`review-that` (review tin cậy), `nang-dong` (nhanh, hàng trẻ/trend). Mỗi kiểu
+khác nhau ở nhịp cắt, phụ đề, màu chữ, nhạc nền và độ tương phản — không chỉ
+khác hiệu ứng. Luật: không dùng cùng một phong cách cho 2 video liên tiếp,
+chọn theo mood sản phẩm. Chi tiết: `playbook/chon-style.md`.
+
 ## Trong repo có gì
 - `tools/` — pipeline dựng video (`make.py` là lệnh duy nhất) + `setup_runtime.py` (tải runtime giọng).
 - `clonevoice/` — toàn bộ mã nguồn repo CloneVoice (C#/.NET app + tài liệu), kèm để tham chiếu.

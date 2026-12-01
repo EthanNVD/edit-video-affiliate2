@@ -26,6 +26,8 @@
 }
 ```
 
+Cách đọc số, giá, lượt bán, từ tiếng Anh trong `speak`: xem `huong-dan-doc-so.md`.
+
 ## shots: chọn cảnh cho từng câu
 - `src`: giây bắt đầu trong clip gốc (đọc trên sheet.jpg). Thời lượng cảnh tự chia theo độ dài câu đọc,
   điểm cắt trong câu tự bám phách nhạc (`beat_snap`).
