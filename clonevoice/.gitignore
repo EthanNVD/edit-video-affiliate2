@@ -1,0 +1,12 @@
+work/
+dist/
+**/bin/
+**/obj/
+data/
+engines/
+runtime/
+models/
+downloads/
+*.user
+*.suo
+c_drive_sizes.tsv

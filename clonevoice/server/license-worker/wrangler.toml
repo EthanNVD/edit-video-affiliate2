@@ -1,0 +1,14 @@
+name = "clonevoice-license"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "clonevoice-license"
+# Replace with the id printed by: npx wrangler d1 create clonevoice-license
+database_id = "caffe038-5189-435c-b252-f0775c96d353"

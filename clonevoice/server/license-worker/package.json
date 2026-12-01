@@ -1,0 +1,13 @@
+{
+  "name": "clonevoice-license",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "keys": "node scripts/generate-keys.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

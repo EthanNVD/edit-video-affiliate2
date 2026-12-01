@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>CloneVoice — Giọng của bạn, trên máy của bạn</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icon-definitions">
+    <defs>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/></symbol>
+      <symbol id="i-voices" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 11v2m4-6v10m4-7v4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#fff"/><circle cx="15" cy="17" r="3" fill="#fff"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.01"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8L8 20V4Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm9 5v10l-9 5-9-5V8m9 5v10M7 5.8l9 5"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7l-5-5L4 14v6Z"/></symbol>
+    </defs>
+  </svg>
+  <div class="app">
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand"><div class="logo"><svg aria-hidden="true"><use href="#i-wave"/></svg></div><div><div class="brand-name">CloneVoice</div><div class="brand-sub">Local voice studio</div></div></div>
+      <div><div class="nav-label">KHÔNG GIAN LÀM VIỆC</div><nav class="nav"><button type="button" class="active" data-page="clone" aria-current="page"><svg aria-hidden="true"><use href="#i-upload"/></svg>Clone giọng</button><button type="button" data-page="voices"><svg aria-hidden="true"><use href="#i-voices"/></svg>Thư viện giọng</button><button type="button" data-page="create"><svg aria-hidden="true"><use href="#i-spark"/></svg>Tạo nội dung</button><button type="button" data-page="plan"><svg aria-hidden="true"><use href="#i-edit"/></svg>Kế hoạch<span class="nav-count" id="nav-plan-count" hidden></span></button><button type="button" data-page="setup"><svg aria-hidden="true"><use href="#i-settings"/></svg>Thiết lập</button></nav></div>
+      <div class="sidebar-bottom"><div class="local-card"><div class="local-title"><svg class="icon-small" aria-hidden="true"><use href="#i-folder"/></svg>Mang theo giọng của bạn</div><p>Chép cả thư mục sang máy khác, rồi mở CloneVoice.exe.</p><button class="text-button" data-page="setup" type="button">Xem cách chuẩn bị <svg class="icon-small" aria-hidden="true"><use href="#i-arrow"/></svg></button></div><div class="sidebar-version"><span>WINDOWS PORTABLE</span><span>v0.5.0</span></div></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><div class="topbar-label"><svg class="icon-small" aria-hidden="true"><use href="#i-wave"/></svg><span class="crumb-context">Không gian cá nhân <span class="slash">/</span></span><span id="breadcrumb">Clone giọng</span></div><div class="connection-badge" id="connection-badge"><span class="dot"></span><span id="connection-text">Đang kết nối ứng dụng</span></div></header>
+      <div class="content">
+        <div class="operation-status" id="operation-status" role="status" aria-live="polite" aria-atomic="true" hidden>
+          <div class="operation-top"><div><strong id="operation-title"></strong><p id="operation-message"></p></div><button type="button" class="button" id="cancel-job" hidden>Dừng tạo</button></div>
+          <progress id="operation-progress" max="1" aria-label="Tiến trình thực tế" hidden></progress>
+          <div class="operation-detail" id="operation-detail" hidden></div>
+        </div>
+        <section class="page active" id="page-clone" aria-labelledby="clone-title">
+          <div class="page-heading"><div><div class="eyebrow">LƯU GIỌNG HÔM NAY. DÙNG LẠI KHI CẦN.</div><h1 id="clone-title">Clone giọng</h1><p class="subtitle">Chọn một bản thu, đặt tên và lưu giọng vào thư viện.</p></div><div class="offline-pill"><span class="dot"></span>Giọng mẫu nằm trên máy của bạn</div></div>
+          <div class="setup-layout">
+            <section class="card" aria-labelledby="clone-reference-heading">
+              <div class="card-header"><h2 class="section-title" id="clone-reference-heading"><span class="step-number">01</span>Giọng bạn muốn clone</h2></div>
+              <div class="card-body">
+                <div class="dropzone"><div class="upload-icon"><svg aria-hidden="true"><use href="#i-upload"/></svg></div><div class="upload-text"><div class="upload-title">Chọn bản thu giọng nói</div><div class="upload-copy">WAV / MP3 · Một người nói · Không nhạc nền</div></div><div class="upload-actions"><button type="button" class="button" id="select-reference"><svg class="icon-small" aria-hidden="true"><use href="#i-folder"/></svg><span id="select-reference-label">Chọn WAV / MP3</span></button></div></div>
+                <p class="field-help">App tự chuyển MP3 để lưu giọng; bạn không cần đổi định dạng trước.</p>
+                <div id="clone-reference-preview" class="clone-reference-preview" hidden><div class="file-selected"><div class="upload-icon"><svg aria-hidden="true"><use href="#i-upload"/></svg></div><div class="file-text"><div class="file-name" id="clone-file-name"></div><div class="file-meta" id="clone-file-meta"></div></div></div><audio id="clone-audio" controls preload="metadata" aria-label="Nghe giọng mẫu đã chọn"></audio></div>
+                <div class="reference-fields"><div class="spaced"><label class="label" for="clone-name">Tên giọng trong thư viện</label><input class="field" id="clone-name" maxlength="80" placeholder="Ví dụ: Giọng của tôi" autocomplete="off"></div><div class="spaced"><div class="label-row"><label class="label" for="clone-transcript">Lời nói trong bản thu</label><span class="consent-required">Bắt buộc</span></div><textarea class="field transcript-input" id="clone-transcript" rows="3" maxlength="4000" placeholder="Chép đúng những gì người nói đọc trong bản thu…"></textarea><p class="field-help">Chép đúng từng chữ người nói đọc trong bản thu. Engine cần lời chép khớp với bản thu để clone giọng; dùng đoạn 5–10 giây cho nhanh và rõ.</p></div></div>
+                <fieldset class="consent-box"><legend>Cam kết sử dụng giọng nói <span class="consent-required">Bắt buộc</span></legend>
+                  <details class="consent-text"><summary>Đọc toàn văn bản cam kết</summary><pre data-commitment-text>Đang tải bản cam kết…</pre></details>
+                  <label class="consent-check"><input type="checkbox" id="clone-accept"> <span>Tôi đã đọc và đồng ý <b>Cam kết sử dụng giọng nói</b>: chỉ dùng giọng hợp pháp, không dùng để lừa đảo, giả danh hay vi phạm pháp luật, tự chịu trách nhiệm về nội dung tạo ra, và đồng ý để app ghi lại bằng chứng của cam kết này.</span></label>
+                </fieldset>
+                <p class="clone-work-status" id="clone-work-status" role="status" aria-live="polite" hidden></p>
+              </div>
+              <div class="generate-row"><div class="generate-caption"><strong>Clone trước, tạo nội dung sau.</strong><br>Giọng mẫu được lưu để dùng lại.</div><button type="button" class="button primary" id="clone-save" disabled><svg class="icon-small" aria-hidden="true"><use href="#i-check"/></svg><span id="clone-save-label">Clone &amp; lưu vào thư viện</span></button></div>
+              <div id="clone-notice" class="notice" role="alert" hidden></div>
+              <div id="clone-result" class="clone-result" role="status" hidden><strong>Đã clone và lưu giọng vào thư viện</strong><p id="clone-result-name"></p><div class="clone-result-actions"><button class="button" id="clone-open-library" type="button"><svg class="icon-small" aria-hidden="true"><use href="#i-voices"/></svg>Mở thư viện</button><button class="button primary" id="clone-create-content" type="button">Tạo nội dung với giọng này <svg class="icon-small" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+            </section>
+            <section class="card"><div class="card-header side-header"><h2 class="section-title side-title"><svg class="icon-small" aria-hidden="true"><use href="#i-voices"/></svg>Giọng riêng, dùng nhiều lần</h2></div><div class="side-body"><p class="license-copy">App lưu bản thu giọng mẫu, tên và lời chép thành một hồ sơ trong thư viện.</p><p class="field-help">Khi cần lời đọc, mở Tạo nội dung, chọn giọng đã lưu rồi nhập văn bản. Bạn có thể clone và lưu giọng trước mà chưa cần viết nội dung.</p><hr class="separator"><button class="text-button" type="button" data-page="voices">Mở thư viện giọng <svg class="icon-small" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></section>
+          </div>
+        </section>
+        <section class="page" id="page-create" aria-labelledby="create-title">
+          <div class="page-heading"><div><div class="eyebrow">TỪ GIỌNG ĐÃ LƯU, THÀNH LỜI BẠN MUỐN</div><h1 id="create-title">Tạo nội dung</h1><p class="subtitle">Chọn giọng trong thư viện, nhập văn bản và tạo bản thu.</p></div><div class="offline-pill"><span class="dot"></span>Giọng nói được xử lý trên máy</div></div>
+          <section class="card runmode-card" aria-labelledby="runmode-heading-create">
+            <div class="card-header"><h2 class="section-title" id="runmode-heading-create">Chế độ chạy</h2><span class="planned-tag" data-runmode-summary>Đang kiểm tra</span></div>
+            <div class="card-body"><div class="runmode" data-runmode></div></div>
+          </section>
+          <div class="editor-grid">
+            <div class="column">
+              <section class="card" aria-labelledby="reference-heading">
+                <div class="card-header"><h2 class="section-title" id="reference-heading"><span class="step-number">01</span>Giọng đã clone</h2><button type="button" class="text-button" id="new-voice">Clone giọng mới</button></div>
+                <div class="card-body">
+                  <div id="voice-picker-row"><label class="label" for="voice-picker">Chọn giọng trong thư viện</label><select id="voice-picker" class="field"><option value="">Chọn giọng đã clone</option></select></div>
+                  <div id="selected-file" class="file-selected spaced" hidden><div class="upload-icon"><svg aria-hidden="true"><use href="#i-wave"/></svg></div><div class="file-text"><div class="file-name" id="file-name"></div><div class="file-meta" id="file-meta"></div></div><button type="button" class="icon-button" id="play-reference" aria-label="Nghe giọng mẫu"><svg aria-hidden="true"><use href="#i-play"/></svg></button></div>
+                  <p class="field-help" id="no-saved-voices">Chưa có giọng trong thư viện. Mở Clone giọng để lưu một giọng trước.</p>
+                  <button class="text-button model-link" type="button" data-page="voices">Mở thư viện giọng <svg class="icon-small" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </section>
+              <section class="card" aria-labelledby="text-heading">
+                <div class="card-header writing-header"><h2 class="section-title" id="text-heading"><span class="step-number">02</span>Nội dung muốn đọc</h2><div class="writing-actions"><button type="button" class="text-button" id="example-text">Văn bản mẫu</button><button type="button" class="text-button" id="clear-text">Xóa</button></div></div>
+                <div class="card-body writing-body"><label class="label" for="script-name">Tên kịch bản (dùng khi thêm vào kế hoạch)</label><input id="script-name" class="field" maxlength="150" placeholder="Ví dụ: Tập 01 — Buổi sáng"><div class="textarea-wrap"><label for="speech-text" class="sr-only">Văn bản muốn chuyển thành giọng đọc</label><textarea id="speech-text" class="field text-input" placeholder="Nhập câu chuyện, kịch bản hoặc điều bạn muốn nói…&#10;&#10;Giọng mẫu sẽ đọc những dòng chữ này."></textarea></div><div class="editor-footer"><span id="draft-status">Không giới hạn ký tự · Tự chia đoạn · Chạy đến khi hoàn tất.</span><span class="counter"><span id="character-count">0</span> ký tự</span></div></div>
+                <div class="queue-compose"><button type="button" class="button" id="queue-add">Thêm vào kế hoạch</button><button type="button" class="text-button" id="queue-cancel-edit" hidden>Hủy sửa</button><span class="field-help" id="queue-compose-help">Lưu kịch bản này vào bảng Kế hoạch để chạy cùng các kịch bản khác.</span></div><div class="generate-row"><div class="generate-caption"><strong>Giọng quen thuộc. Nội dung mới.</strong><br><span id="generate-help">Chọn giọng và nhập văn bản để bắt đầu.</span></div><button type="button" class="button primary" id="generate" disabled><svg class="icon-small" aria-hidden="true"><use href="#i-spark"/></svg><span id="generate-label">Tạo giọng đọc</span></button></div>
+                <div id="generation-notice" class="notice" role="alert" hidden></div>
+              </section>
+              <section class="card" id="history-card" aria-labelledby="history-heading" hidden><div class="card-header"><h2 class="section-title" id="history-heading">Bản thu gần đây</h2><button type="button" class="text-button" id="open-outputs">Mở thư mục <svg class="icon-small" aria-hidden="true"><use href="#i-folder"/></svg></button></div><div class="history-list" id="history-list"></div></section>
+            </div>
+            <div class="column settings-column">
+              <section class="card" aria-labelledby="settings-heading"><div class="card-header side-header"><h2 class="section-title side-title" id="settings-heading"><svg class="icon-small" aria-hidden="true"><use href="#i-settings"/></svg>Tùy chỉnh bản thu</h2></div><div class="side-body">
+                <div class="setting-heading"><span class="label" id="backend-label">Thiết bị xử lý</span><span class="planned-tag" id="effective-backend">Đang kiểm tra</span></div>
+                <div class="backend-grid" role="group" aria-labelledby="backend-label"><button class="backend-choice" type="button" data-backend="auto" aria-pressed="true"><strong>Tự động</strong><span>App chọn phù hợp</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><button class="backend-choice" type="button" data-backend="cpu" aria-pressed="false"><strong>CPU</strong><span>Không cần GPU</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><button class="backend-choice" type="button" data-backend="cuda" aria-pressed="false"><strong>NVIDIA</strong><span>CUDA</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><button class="backend-choice" type="button" data-backend="vulkan" aria-pressed="false"><strong>AMD</strong><span>Vulkan</span><svg aria-hidden="true"><use href="#i-check"/></svg></button></div>
+                <p class="setting-note" id="backend-note">Ưu tiên GPU tương thích. Dùng CPU khi GPU chưa sẵn sàng.</p><div class="fallback-notice" id="fallback-notice" hidden></div>
+                <hr class="separator"><div class="setting-heading"><span class="label">Mô hình giọng nói</span><span class="planned-tag" id="model-tag">Đang kiểm tra</span></div><div class="model-field"><span>OmniVoice · Q8</span></div><button type="button" class="text-button model-link" data-page="setup">Xem thiết lập mô hình <svg class="icon-small" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <hr class="separator"><div class="setting-heading"><label class="label" for="speed">Tốc độ đọc</label><output for="speed" id="speed-value">1.00×</output></div><div class="slider-preview"><input id="speed" type="range" min="0.8" max="1.2" step="0.05" value="1" aria-describedby="speed-help"></div><div class="scale" aria-hidden="true"><span>Chậm</span><span>Tự nhiên</span><span>Nhanh</span></div><p class="field-help" id="speed-help">1.00× là tốc độ tự nhiên của giọng mẫu.</p>
+              </div></section>
+              <section class="card" aria-labelledby="output-heading"><div class="card-header side-header"><h2 class="section-title side-title" id="output-heading"><svg class="icon-small" aria-hidden="true"><use href="#i-wave"/></svg>Âm thanh của bạn</h2></div><div class="side-body"><div class="output-empty" id="output-empty"><div class="output-icon"><svg aria-hidden="true"><use href="#i-wave"/></svg></div><h3>Chưa có bản thu</h3><p>Âm thanh xuất hiện tại đây<br>sau khi tạo xong.</p></div><div id="output-ready" hidden><div class="output-art"><svg aria-hidden="true"><use href="#i-wave"/></svg><span>BẢN THU CỦA BẠN</span></div><h3 class="output-title" id="output-title"></h3><p class="file-meta" id="output-meta"></p><audio id="output-audio" controls preload="metadata" aria-label="Nghe bản thu đã tạo"></audio><div class="output-actions"><button type="button" class="button" id="save-output"><svg class="icon-small" aria-hidden="true"><use href="#i-download"/></svg>Lưu WAV</button><button type="button" class="button" id="output-folder"><svg class="icon-small" aria-hidden="true"><use href="#i-folder"/></svg>Thư mục</button></div></div><div class="output-format">File WAV · Lưu trong thư mục ứng dụng</div></div></section>
+            </div>
+          </div>
+          <footer class="page-footer"><span><svg aria-hidden="true"><use href="#i-shield"/></svg>Giọng mẫu và văn bản được xử lý cục bộ.</span><span>Windows · audio.cpp</span></footer>
+        </section>
+        <section class="page" id="page-plan" aria-labelledby="plan-title">
+          <div class="page-heading"><div><div class="eyebrow">NHIỀU KỊCH BẢN · MỘT LẦN BẤM</div><h1 id="plan-title">Kế hoạch tạo nội dung</h1><p class="subtitle">Dán hoặc nhập nhiều kịch bản, sắp thứ tự rồi để app tạo lần lượt từng file WAV.</p></div><div class="plan-toolbar"><button type="button" class="button" id="queue-stop" hidden>Dừng kế hoạch</button><button type="button" class="button primary" id="queue-run"><svg class="icon-small" aria-hidden="true"><use href="#i-play"/></svg>Chạy kế hoạch</button></div></div>
+          <section class="card plan-summary" aria-labelledby="plan-summary-heading">
+            <div class="card-body">
+              <h2 class="sr-only" id="plan-summary-heading">Tiến độ kế hoạch</h2>
+              <div class="plan-stats" id="plan-stats"></div>
+              <progress id="plan-progress" max="1" value="0" aria-label="Tiến độ kế hoạch"></progress>
+              <p id="queue-status" class="parallelism-status" role="status" aria-live="polite">Chưa có kịch bản trong kế hoạch.</p>
+            </div>
+            <div id="queue-notice" class="notice" role="alert" hidden></div>
+          </section>
+          <div class="plan-layout">
+            <section class="card" aria-labelledby="plan-add-heading">
+              <div class="card-header"><h2 class="section-title" id="plan-add-heading"><span class="step-number">01</span>Thêm kịch bản</h2><span class="plan-import-buttons"><button type="button" class="button" id="plan-import"><svg class="icon-small" aria-hidden="true"><use href="#i-upload"/></svg>Chọn file…</button><button type="button" class="button" id="plan-import-folder"><svg class="icon-small" aria-hidden="true"><use href="#i-folder"/></svg>Chọn thư mục…</button></span><input type="file" id="plan-import-file" accept=".txt,.srt,text/plain,application/x-subrip" multiple hidden><input type="file" id="plan-import-dir" webkitdirectory multiple hidden></div>
+              <div class="card-body">
+                <div class="plan-add-grid"><div><label class="label" for="plan-voice">Giọng</label><select id="plan-voice" class="field"></select></div><div><label class="label" for="plan-speed">Tốc độ đọc</label><input id="plan-speed" class="field" type="number" min="0.8" max="1.2" step="0.05" value="1"></div></div>
+                <label class="label plan-bulk-label" for="plan-name">Tên kịch bản</label>
+                <input id="plan-name" class="field" maxlength="150" placeholder="Ví dụ: Tập 01 — Mở đầu (để trống: lấy dòng đầu của nội dung)" autocomplete="off">
+                <label class="label plan-bulk-label" for="plan-text">Nội dung kịch bản</label>
+                <textarea id="plan-text" class="field plan-bulk" rows="9" placeholder="Nhập hoặc dán nội dung của một kịch bản…"></textarea>
+                <p class="field-help"><b>Chọn file…</b> hoặc <b>Chọn thư mục…</b> để thêm nhiều file một lần: mỗi file <b>.txt</b> là một kịch bản đọc liền; mỗi file <b>.srt</b> là một bản lồng tiếng khớp mốc thời gian phụ đề. Tên file thành tên kịch bản, xếp theo tên (Tập 2 trước Tập 10), tất cả dùng giọng và tốc độ chọn ở trên.</p>
+                <label class="plan-run-now"><input type="checkbox" id="plan-run-now"> Chạy ngay sau khi thêm</label>
+                <div class="plan-add-row"><span class="field-help" id="plan-text-count">0 ký tự</span><button type="button" class="button primary" id="plan-add">Thêm vào bảng</button></div>
+              </div>
+            </section>
+            <section class="card runmode-card" aria-labelledby="runmode-heading-plan">
+              <div class="card-header"><h2 class="section-title" id="runmode-heading-plan"><span class="step-number">02</span>Chế độ chạy</h2><span class="planned-tag" data-runmode-summary>Đang kiểm tra</span></div>
+              <div class="card-body"><div class="backend-grid plan-backend" role="group" aria-label="Thiết bị xử lý"><button class="backend-choice" type="button" data-backend="auto" aria-pressed="true"><strong>Tự động</strong><span>App chọn phù hợp</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><button class="backend-choice" type="button" data-backend="cpu" aria-pressed="false"><strong>CPU</strong><span>Không cần GPU</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><button class="backend-choice" type="button" data-backend="cuda" aria-pressed="false"><strong>NVIDIA</strong><span>CUDA</span><svg aria-hidden="true"><use href="#i-check"/></svg></button><button class="backend-choice" type="button" data-backend="vulkan" aria-pressed="false"><strong>AMD</strong><span>Vulkan</span><svg aria-hidden="true"><use href="#i-check"/></svg></button></div><div class="runmode" data-runmode></div></div>
+            </section>
+          </div>
+          <section class="card plan-table-card" aria-labelledby="plan-table-heading">
+            <div class="card-header"><h2 class="section-title" id="plan-table-heading"><span class="step-number">03</span>Bảng kế hoạch</h2><div class="plan-table-actions"><button type="button" class="text-button" id="plan-clear-completed">Xóa mục đã xong</button><button type="button" class="text-button danger" id="plan-clear-all">Xóa tất cả</button></div></div>
+            <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th class="col-index">#</th><th>Kịch bản</th><th class="col-voice">Giọng</th><th class="col-speed">Tốc độ</th><th class="col-state">Trạng thái</th><th class="col-result">Kết quả</th><th class="col-actions"><span class="sr-only">Thao tác</span></th></tr></thead><tbody id="queue-list"></tbody></table></div>
+            <p class="plan-empty" id="plan-empty">Bảng đang trống. Thêm kịch bản ở mục 01, hoặc soạn trong Tạo nội dung rồi bấm “Thêm vào kế hoạch”.</p>
+          </section>
+          <audio id="plan-audio" preload="none"></audio>
+        </section>
+        <section class="page" id="page-voices" aria-labelledby="voices-title"><div class="page-heading"><div><div class="eyebrow">GIỌNG QUEN, LUÔN Ở BÊN BẠN</div><h1 id="voices-title">Thư viện giọng</h1><p class="subtitle">Nghe giọng đã clone và chọn giọng để tạo nội dung khi cần.</p></div><button type="button" class="button primary" id="library-add"><svg class="icon-small" aria-hidden="true"><use href="#i-upload"/></svg>Clone giọng mới</button></div><div class="card library-empty" id="library-empty"><div class="library-icon"><svg aria-hidden="true"><use href="#i-voices"/></svg></div><h2>Lưu giọng đầu tiên của bạn</h2><p>Clone một giọng từ bản thu WAV hoặc MP3. Giọng được giữ trong thư viện để bạn dùng lại khi tạo nội dung.</p><button type="button" class="button primary" id="library-add-empty"><svg class="icon-small" aria-hidden="true"><use href="#i-upload"/></svg>Clone giọng</button></div><div id="consent-all-banner" class="notice consent-all-banner" hidden><span id="consent-all-text"></span><button type="button" class="button primary" id="consent-all-open">Ký cam kết cho tất cả</button></div>
+          <div id="voice-library" class="voice-library"></div>
+          <section class="card system-voices" aria-labelledby="system-voices-heading">
+            <div class="card-header"><h2 class="section-title" id="system-voices-heading"><svg class="icon-small" aria-hidden="true"><use href="#i-cpu"/></svg>Giọng Microsoft có sẵn trong Windows</h2><button type="button" class="text-button" id="open-speech-settings">Thêm giọng trong Windows…</button></div>
+            <div class="card-body">
+              <p class="field-help">Giọng đọc máy của Microsoft đi kèm Windows: chạy offline, không cần clone và không cần ký cam kết. Dùng được ở Tạo nội dung, Kế hoạch và lồng tiếng SRT.</p>
+              <div id="system-voice-list" class="system-voice-list"></div>
+              <div id="system-voice-hint" class="notice system-voice-hint" hidden><p>Máy này chưa có giọng tiếng Việt của Microsoft (Microsoft An). Bấm nút dưới, đồng ý quyền quản trị khi Windows hỏi; Windows sẽ tải và cài miễn phí (cần mạng).</p><div class="system-install-row"><button type="button" class="button primary" id="install-vietnamese-voice">Cài giọng tiếng Việt</button><span class="field-help">Hoặc tự cài: Thêm giọng trong Windows… → Thêm giọng → Tiếng Việt.</span></div></div>
+              <p id="voice-install-status" class="parallelism-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </section></section>
+        <section class="page" id="page-setup" aria-labelledby="setup-title">
+          <div class="page-heading"><div><div class="eyebrow">MỘT THƯ MỤC. NHIỀU MÁY TÍNH.</div><h1 id="setup-title">Thiết lập &amp; mang theo</h1><p class="subtitle">App tự chuẩn bị thành phần còn thiếu cho máy bạn đang dùng.</p></div></div>
+          <p class="parallelism-shortcut"><button class="text-button" type="button" data-page="create">Chọn chế độ chạy trong Tạo nội dung hoặc Kế hoạch <svg class="icon-small" aria-hidden="true"><use href="#i-arrow"/></svg></button></p>
+          <div class="setup-layout"><div class="column"><section class="card"><div class="setup-hero"><div class="portable-badge"><svg aria-hidden="true"><use href="#i-box"/></svg>Ứng dụng Windows portable</div><h2>Mở app. App lo phần chuẩn bị.</h2><p>Lần đầu cần Internet để tải mô hình và thành phần còn thiếu. Khi đã chuẩn bị xong, bạn có thể tạo giọng đọc ngoại tuyến.</p></div><div class="setup-steps"><div class="setup-step"><span class="step-number">01</span><div><h3>Chọn cách chạy phù hợp</h3><p>Dùng CPU trên mọi máy tương thích. NVIDIA dùng CUDA; AMD dùng Vulkan khi card và driver hỗ trợ.</p><span class="step-state" id="setup-device-status">Đang kiểm tra thiết bị…</span></div></div><div class="setup-step"><span class="step-number">02</span><div><h3>Chuẩn bị mô hình giọng nói</h3><p>OmniVoice Q8 khoảng 1,35 GB. Tiến trình phía trên hiển thị dung lượng tải thực tế.</p><span class="step-state" id="setup-model-status">Đang kiểm tra mô hình…</span></div></div><div class="setup-step"><span class="step-number">03</span><div><h3>Mang theo cả thư mục</h3><p>Đóng app, chép toàn bộ thư mục rồi mở CloneVoice.exe trên máy mới. Giọng mẫu, bản thu và mô hình vẫn ở bên bạn.</p><span class="step-state">App chuẩn bị lại thành phần phù hợp nếu máy mới còn thiếu.</span></div></div></div><div class="setup-note">Driver GPU do Windows hoặc nhà sản xuất cung cấp. Nếu GPU chưa chạy được, app chuyển sang CPU.</div><div class="setup-action"><button type="button" class="button primary" id="prepare-engine"><svg class="icon-small" aria-hidden="true"><use href="#i-download"/></svg>Chuẩn bị / kiểm tra lại</button><p class="field-help">Dùng thiết bị xử lý đang chọn trong Tạo nội dung.</p></div></section>
+            <section class="card"><details class="advanced-settings"><summary>Tùy chỉnh nâng cao</summary><form id="settings-form"><div class="advanced-grid"><div><label class="label" for="threads">Tổng luồng tính toán CPU</label><input class="field" id="threads" type="number" min="0" max="256" step="1" value="0"><p class="field-help">0 để app tự dùng tất cả luồng của CPU (nhanh nhất trên máy đo thử). Khi chạy song song, số này được chia đều cho các tiến trình.</p></div><div><label class="label" for="chunk-size">Ký tự mỗi đoạn</label><input class="field" id="chunk-size" type="number" min="50" max="2000" step="10" value="300"><p class="field-help">Đoạn ngắn dùng ít bộ nhớ hơn.</p></div><div><label class="label" for="inference-steps">Số bước tạo giọng</label><input class="field" id="inference-steps" type="number" min="1" max="100" step="1" value="32"><p class="field-help">Nhiều bước hơn sẽ mất thêm thời gian.</p></div></div><button class="button" id="save-settings" type="submit">Lưu thiết lập</button><span class="field-help" id="settings-save-status"></span></form></details></section>
+          </div><div class="column"><section class="card"><div class="card-header side-header"><h2 class="section-title side-title"><svg class="icon-small" aria-hidden="true"><use href="#i-cpu"/></svg>Trạng thái ứng dụng</h2></div><div class="side-body"><div class="status-row"><span>Bản quyền</span><span id="status-license">—</span></div><div class="status-row"><span>Thiết bị</span><span id="status-backend">Đang kiểm tra</span></div><div class="status-row"><span>Engine audio.cpp</span><span id="status-engine">Đang kiểm tra</span></div><div class="status-row"><span>Mô hình</span><span id="status-model">Đang kiểm tra</span></div><div class="status-row"><span>Giọng đã lưu</span><span id="status-voices">—</span></div><div class="status-row"><span>Bản thu</span><span id="status-outputs">—</span></div></div></section><section class="card"><div class="card-header side-header"><h2 class="section-title side-title"><svg class="icon-small" aria-hidden="true"><use href="#i-shield"/></svg>Sử dụng mô hình</h2></div><div class="side-body"><p class="license-copy">OmniVoice dành cho mục đích cá nhân, phi thương mại theo giấy phép mô hình. Giữ thông tin giấy phép đi kèm khi mang ứng dụng sang máy khác.</p><p class="field-help">Đây là mô hình hiện được dùng trong ứng dụng của bạn.</p></div></section></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog class="consent-dialog" id="consent-dialog" aria-labelledby="consent-dialog-title">
+    <form method="dialog" class="consent-dialog-form">
+      <h2 id="consent-dialog-title">Ký cam kết cho giọng “<span id="consent-dialog-voice"></span>”</h2>
+      <p class="field-help">Giọng này được lưu trước khi có cam kết. Cần ký cam kết trước khi dùng giọng để tạo nội dung.</p>
+      <fieldset class="consent-box"><legend>Cam kết sử dụng giọng nói <span class="consent-required">Bắt buộc</span></legend>
+                  <details class="consent-text"><summary>Đọc toàn văn bản cam kết</summary><pre data-commitment-text>Đang tải bản cam kết…</pre></details>
+                  <label class="consent-check"><input type="checkbox" id="dlg-accept"> <span>Tôi đã đọc và đồng ý <b>Cam kết sử dụng giọng nói</b>: chỉ dùng giọng hợp pháp, không dùng để lừa đảo, giả danh hay vi phạm pháp luật, tự chịu trách nhiệm về nội dung tạo ra, và đồng ý để app ghi lại bằng chứng của cam kết này.</span></label>
+      </fieldset>
+      <div class="notice" id="consent-dialog-notice" role="alert" hidden></div>
+      <div class="consent-dialog-actions"><button type="button" class="button" id="consent-dialog-cancel">Để sau</button><button type="button" class="button primary" id="consent-dialog-sign">Ký cam kết</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="reference-audio" preload="metadata"></audio>
+</body>
+</html>

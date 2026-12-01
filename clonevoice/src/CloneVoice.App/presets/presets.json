@@ -1,0 +1,62 @@
+[
+  {
+    "id": "590240759a589076d6213664cc850ce4",
+    "file": "voices/ha-my.wav",
+    "name": "Hà My",
+    "description": "Nữ · trẻ · giọng cao, sáng",
+    "gender": "female",
+    "language": "vi",
+    "transcript": "Xin chào các bạn. Hôm nay tôi sẽ kể cho các bạn nghe một câu chuyện nhỏ về cuộc sống, về những điều giản dị mà ý nghĩa.",
+    "source": "Giọng tổng hợp do OmniVoice tạo từ mô tả \"female, young adult, high pitch\" (seed 44444, 32 bước). Không phải giọng của người thật."
+  },
+  {
+    "id": "2ec6654cd8afc021610d3e004efc8ad5",
+    "file": "voices/thu-trang.wav",
+    "name": "Thu Trang",
+    "description": "Nữ · trung niên · giọng vừa",
+    "gender": "female",
+    "language": "vi",
+    "transcript": "Xin chào các bạn. Hôm nay tôi sẽ kể cho các bạn nghe một câu chuyện nhỏ về cuộc sống, về những điều giản dị mà ý nghĩa.",
+    "source": "Giọng tổng hợp do OmniVoice tạo từ mô tả \"female, middle-aged, low pitch\" (seed 3333, 32 bước). Không phải giọng của người thật."
+  },
+  {
+    "id": "a0fe574aa8fba0e8fe530bf32d5b4447",
+    "file": "voices/ba-ngoc.wav",
+    "name": "Bà Ngọc",
+    "description": "Nữ · lớn tuổi · giọng trầm, ấm",
+    "gender": "female",
+    "language": "vi",
+    "transcript": "Xin chào các bạn. Hôm nay tôi sẽ kể cho các bạn nghe một câu chuyện nhỏ về cuộc sống, về những điều giản dị mà ý nghĩa.",
+    "source": "Giọng tổng hợp do OmniVoice tạo từ mô tả \"female, elderly, very low pitch\" (seed 11, 32 bước). Không phải giọng của người thật."
+  },
+  {
+    "id": "720de03420bd9fdfc3f5284c764caffd",
+    "file": "voices/minh-khoi.wav",
+    "name": "Minh Khôi",
+    "description": "Nam · trẻ · giọng vừa",
+    "gender": "male",
+    "language": "vi",
+    "transcript": "Xin chào các bạn. Hôm nay tôi sẽ kể cho các bạn nghe một câu chuyện nhỏ về cuộc sống, về những điều giản dị mà ý nghĩa.",
+    "source": "Giọng tổng hợp do OmniVoice tạo từ mô tả \"male, young adult, moderate pitch\" (seed 20261129, 32 bước). Không phải giọng của người thật."
+  },
+  {
+    "id": "abf602559585641d74d6abd142f7a582",
+    "file": "voices/quoc-bao.wav",
+    "name": "Quốc Bảo",
+    "description": "Nam · trung niên · giọng trầm",
+    "gender": "male",
+    "language": "vi",
+    "transcript": "Xin chào các bạn. Hôm nay tôi sẽ kể cho các bạn nghe một câu chuyện nhỏ về cuộc sống, về những điều giản dị mà ý nghĩa.",
+    "source": "Giọng tổng hợp do OmniVoice tạo từ mô tả \"male, middle-aged, low pitch\" (seed 20261129, 32 bước). Không phải giọng của người thật."
+  },
+  {
+    "id": "cff0a7fb07f16ccaf55af449db96796e",
+    "file": "voices/ong-hung.wav",
+    "name": "Ông Hùng",
+    "description": "Nam · lớn tuổi · giọng rất trầm",
+    "gender": "male",
+    "language": "vi",
+    "transcript": "Xin chào các bạn. Hôm nay tôi sẽ kể cho các bạn nghe một câu chuyện nhỏ về cuộc sống, về những điều giản dị mà ý nghĩa.",
+    "source": "Giọng tổng hợp do OmniVoice tạo từ mô tả \"male, elderly, very low pitch\" (seed 20261129, 32 bước). Không phải giọng của người thật."
+  }
+]

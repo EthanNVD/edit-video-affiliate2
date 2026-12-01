@@ -1,0 +1,9 @@
+dau-vao/
+work/
+dau-ra/
+runtime/
+assets/fonts/
+assets/sfx/
+assets/music/
+__pycache__/
+*.pyc

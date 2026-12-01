@@ -1,0 +1,39 @@
+CAM KẾT SỬ DỤNG GIỌNG NÓI VÀ TỰ CHỊU TRÁCH NHIỆM
+Phiên bản 1.0 — áp dụng cho phần mềm CloneVoice
+
+Khi tích chọn "Tôi đã đọc và đồng ý" và lưu giọng, tôi — người đang sử dụng phần mềm trên máy tính này — xác nhận và cam kết như sau.
+
+1. QUYỀN ĐỐI VỚI GIỌNG NÓI
+1.1. Bản thu tôi dùng để nhân bản là giọng của chính tôi, hoặc giọng của người đã tự nguyện đồng ý rõ ràng cho tôi nhân bản và sử dụng đúng mục đích đã thỏa thuận.
+1.2. Khi dùng giọng của người khác, tôi giữ bằng chứng về sự đồng ý của họ (văn bản, tin nhắn, email hoặc ghi âm) và xuất trình khi được yêu cầu. Với người chưa đủ 18 tuổi hoặc người không đủ năng lực hành vi dân sự, tôi phải có đồng ý của người đại diện theo pháp luật.
+1.3. Tôi không nhân bản giọng của người nổi tiếng, cán bộ, người có ảnh hưởng hoặc bất kỳ ai khi chưa có sự đồng ý của họ.
+
+2. NHỮNG VIỆC TÔI KHÔNG LÀM
+Tôi không dùng giọng nhân bản và âm thanh tạo ra để:
+2.1. Lừa đảo, chiếm đoạt tài sản, vay mượn, yêu cầu chuyển tiền hoặc cung cấp thông tin;
+2.2. Giả danh cá nhân, cơ quan, tổ chức, kể cả người thân, đồng nghiệp, ngân hàng, cơ quan nhà nước;
+2.3. Vượt qua hoặc đánh lừa hệ thống xác thực bằng giọng nói;
+2.4. Vu khống, xúc phạm danh dự, nhân phẩm, uy tín hoặc xâm phạm đời tư của người khác;
+2.5. Tạo hoặc phát tán tin giả, nội dung gây hoang mang, thao túng nhận thức, ảnh hưởng an ninh quốc gia, trật tự, an toàn xã hội;
+2.6. Tạo nội dung khiêu dâm, bạo lực, quấy rối, đe dọa, hoặc nhắm vào trẻ em và người dễ bị tổn thương;
+2.7. Bất kỳ hành vi nào bị nghiêm cấm theo Điều 7 Luật Trí tuệ nhân tạo số 134/2025/QH15 và các quy định pháp luật khác.
+
+3. GẮN NHÃN NỘI DUNG DO AI TẠO RA
+3.1. Khi đưa ra công chúng âm thanh mô phỏng giọng người thật, tôi gắn nhãn dễ nhận biết rằng đây là nội dung tạo bởi trí tuệ nhân tạo, theo khoản 3 và khoản 4 Điều 11 Luật Trí tuệ nhân tạo.
+3.2. Mỗi file âm thanh do phần mềm tạo ra có thông tin đánh dấu ở định dạng máy đọc được (nội dung AI, phần mềm tạo, mã nhận diện bản cài đặt và giọng). Tôi không tẩy xóa hay làm sai lệch thông tin này (khoản 5 Điều 7 Luật Trí tuệ nhân tạo).
+
+4. GHI NHẬN ĐỂ LÀM BẰNG CHỨNG
+4.1. Tôi đồng ý để phần mềm ghi lại: thời điểm cam kết; phiên bản và mã băm của bản cam kết này; mã băm SHA-256 và thời lượng của bản thu mẫu; tên máy tính và tài khoản Windows; mã cài đặt; mã bản quyền (nếu có); và mã băm của từng file âm thanh được tạo ra.
+4.2. Mục đích: chứng minh tôi đã cam kết, truy nguyên nguồn gốc của file âm thanh khi có khiếu nại hoặc vi phạm, và cung cấp cho cơ quan nhà nước có thẩm quyền khi được yêu cầu theo quy định pháp luật.
+4.3. Các bản ghi được nối chuỗi bằng mã băm để phát hiện việc sửa hoặc xóa. Tôi không chỉnh sửa, xóa hoặc làm giả các bản ghi này.
+4.4. Dữ liệu được lưu trên máy tính của tôi. Nếu sau này nhà phát hành cần gửi bản ghi về máy chủ của họ, việc đó sẽ được thông báo và xin đồng ý riêng.
+
+5. TRÁCH NHIỆM
+5.1. Tôi tự chịu hoàn toàn trách nhiệm dân sự, hành chính và hình sự đối với nội dung tôi tạo ra và cách tôi sử dụng nội dung đó.
+5.2. Tôi bồi thường thiệt hại cho nhà phát hành và bên thứ ba phát sinh từ việc tôi vi phạm cam kết này hoặc vi phạm pháp luật.
+5.3. Khi tôi vi phạm, nhà phát hành có quyền chấm dứt hoặc thu hồi quyền sử dụng phần mềm và cung cấp các bản ghi tại mục 4 cho người bị hại hoặc cơ quan có thẩm quyền theo quy định pháp luật.
+
+6. XÁC NHẬN
+6.1. Tôi đủ 18 tuổi và có đầy đủ năng lực hành vi dân sự.
+6.2. Việc tích chọn và lưu giọng là sự đồng ý tự nguyện, thể hiện dưới dạng thông điệp dữ liệu, có giá trị như văn bản theo Luật Giao dịch điện tử số 20/2023/QH15.
+6.3. Cam kết có hiệu lực từ thời điểm xác nhận, áp dụng cho giọng được lưu kèm cam kết này và mọi nội dung tạo từ giọng đó.

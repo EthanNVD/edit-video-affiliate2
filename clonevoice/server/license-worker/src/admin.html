@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý bản quyền CloneVoice</title>
+<style>
+  :root { --bg:#f5f4f8; --card:#fff; --fg:#262334; --muted:#6f667b; --border:#e6e0ee; --primary:#7655bd; --danger:#b4234a; --ok:#1d7a46; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17151d; --card:#211e29; --fg:#ece8f4; --muted:#a59db3; --border:#353042; --primary:#a98bea; --danger:#f0728f; --ok:#5cc98a; } }
+  * { box-sizing: border-box } body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 "Segoe UI", system-ui, sans-serif }
+  main { max-width:1200px; margin:0 auto; padding:24px 16px }
+  h1 { font-size:22px; margin:0 0 4px } .muted { color:var(--muted) } .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin:16px 0 }
+  input, textarea { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px; width:100% }
+  button { font:inherit; border:1px solid var(--border); background:var(--card); color:var(--fg); border-radius:8px; padding:7px 12px; cursor:pointer }
+  button.primary { background:var(--primary); border-color:var(--primary); color:#fff } button.danger { color:var(--danger) }
+  .grid { display:grid; grid-template-columns:1fr 1fr 2fr auto; gap:8px; align-items:end } label { font-size:12px; color:var(--muted) }
+  table { width:100%; border-collapse:collapse; font-size:13px } th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); vertical-align:top }
+  th { font-size:12px; color:var(--muted); font-weight:600 } .badge { padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600 }
+  .active { background:#e3f5ea; color:#1d7a46 } .revoked { background:#fbe3ea; color:#b4234a } .wait { background:#eee8f7; color:#6a44b5 }
+  .key { font:600 18px Consolas, monospace; letter-spacing:1px; padding:12px; border:2px dashed var(--primary); border-radius:10px; margin-top:8px; user-select:all }
+  .row-actions { display:flex; gap:6px; flex-wrap:wrap } .toolbar { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+  .scroll { overflow-x:auto } [hidden] { display:none !important } .error { color:var(--danger) }
+  .notice { position:sticky; top:8px; z-index:5; padding:10px 14px; border-radius:10px; margin:12px 0; font-weight:600 }
+  .notice.ok { background:#e3f5ea; color:#1d7a46 } .notice.fail { background:#fbe3ea; color:#b4234a }
+  dialog { border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--fg); padding:20px; width:min(460px, 92vw) }
+  dialog::backdrop { background:rgba(20,16,30,.45) } dialog p { margin:0 0 12px; white-space:pre-line } dialog .row-actions { justify-content:flex-end; margin-top:14px }
+  @media (max-width: 760px) { .grid { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quản lý bản quyền CloneVoice</h1>
+  <p class="muted">Mỗi key dùng cho một máy. Đổi máy: bấm <b>Cấp key mới</b> (key cũ bị thu hồi, máy cũ bị khóa ở lần kiểm tra kế tiếp, tối đa 14 ngày).</p>
+
+  <section class="card" id="login">
+    <label for="token">Mật khẩu quản trị (ADMIN_TOKEN)</label>
+    <div class="toolbar"><input id="token" type="password" autocomplete="current-password" style="max-width:420px"><button class="primary" id="login-btn">Đăng nhập</button></div>
+    <p class="error" id="login-error" hidden></p>
+  </section>
+
+  <div class="notice" id="notice" role="status" hidden></div>
+  <dialog id="ask">
+    <form method="dialog">
+      <p id="ask-message"></p>
+      <input id="ask-input" maxlength="200" hidden>
+      <div class="row-actions"><button value="cancel" id="ask-cancel">Hủy</button><button value="ok" class="primary" id="ask-ok">Đồng ý</button></div>
+    </form>
+  </dialog>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2 style="margin:0 0 12px;font-size:16px">Tạo key mới</h2>
+      <div class="grid">
+        <div><label for="customer">Tên khách</label><input id="customer" maxlength="120"></div>
+        <div><label for="contact">SĐT / email</label><input id="contact" maxlength="120"></div>
+        <div><label for="note">Ghi chú (ngày bán, số tiền, kênh bán…)</label><input id="note" maxlength="500"></div>
+        <button class="primary" id="create">Tạo key</button>
+      </div>
+      <div id="new-key" hidden>
+        <p class="muted" style="margin:12px 0 0">Key mới — <b>chỉ hiện một lần</b>, hãy sao chép gửi khách ngay:</p>
+        <div class="key" id="new-key-value"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar"><input id="search" placeholder="Tìm theo tên, SĐT, ghi chú hoặc 5 ký tự cuối của key" style="max-width:460px"><div class="row-actions"><button id="show-alerts">Cảnh báo</button><button id="refresh">Tải lại</button></div></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Key</th><th>Khách</th><th>Trạng thái</th><th>Kích hoạt</th><th>Lần kiểm tra cuối</th><th>Phiên bản</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card" id="events-card" hidden>
+      <div class="toolbar"><h2 style="margin:0;font-size:16px" id="events-title">Nhật ký</h2><button id="events-close">Đóng</button></div>
+      <div class="scroll"><table><thead><tr><th>Thời gian</th><th>Sự kiện</th><th>Chi tiết</th><th>IP</th></tr></thead><tbody id="events"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let token = sessionStorage.getItem('cvAdminToken') || '';
+  const time = ms => ms ? new Date(ms).toLocaleString('vi-VN') : '—';
+  const text = (el, value) => { el.textContent = value; return el; };
+  const eventNames = { created:'Tạo key', activated:'Kích hoạt', revoked:'Thu hồi', deleted:'Xóa hẳn', 'other-machine':'Máy khác thử dùng key', 'revoked-use':'Dùng key đã thu hồi', 'bad-key':'Nhập key sai', 'unknown-release':'Phiên bản chưa đăng ký' };
+
+  let noticeTimer;
+  function notice(message, ok = true) {
+    const bar = $('notice');
+    bar.textContent = message; bar.className = 'notice ' + (ok ? 'ok' : 'fail'); bar.hidden = false;
+    clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { bar.hidden = true; }, ok ? 6000 : 12000);
+  }
+
+  // In-page replacement for confirm()/prompt(): resolves to the typed text (or '' without input), or null when cancelled.
+  function ask(message, { input = null, okLabel = 'Đồng ý', danger = false } = {}) {
+    return new Promise(resolve => {
+      const dialog = $('ask'), field = $('ask-input'), ok = $('ask-ok');
+      $('ask-message').textContent = message;
+      field.hidden = input === null; field.value = input ?? '';
+      ok.textContent = okLabel; ok.className = danger ? 'primary danger-fill' : 'primary';
+      ok.style.background = danger ? 'var(--danger)' : ''; ok.style.borderColor = danger ? 'var(--danger)' : '';
+      dialog.onclose = () => resolve(dialog.returnValue === 'ok' ? (input === null ? '' : field.value.trim()) : null);
+      dialog.returnValue = '';
+      dialog.showModal();
+      (input === null ? ok : field).focus();
+    });
+  }
+
+  // Runs an action and always reports the outcome on the page.
+  async function act(work, success) {
+    try { const result = await work(); if (success) notice(success(result)); await load(); return result; }
+    catch (error) { notice(error.message, false); }
+  }
+
+  async function api(path, options = {}) {
+    const response = await fetch('/admin/api/' + path, { ...options, headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' } });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || 'Lỗi ' + response.status);
+    return body;
+  }
+
+  async function load() {
+    const { licenses } = await api('licenses?q=' + encodeURIComponent($('search').value.trim()));
+    const rows = $('rows'); rows.replaceChildren();
+    for (const item of licenses) {
+      const tr = document.createElement('tr');
+      const status = item.status === 'revoked' ? ['revoked', 'Đã thu hồi'] : item.bound ? ['active', 'Đang dùng'] : ['wait', 'Chưa kích hoạt'];
+      const badge = text(document.createElement('span'), status[1]); badge.className = 'badge ' + status[0];
+      const cells = ['…' + item.key_hint, (item.customer || '—') + (item.contact ? ' · ' + item.contact : '') + (item.note ? '\n' + item.note : ''), badge,
+        time(item.activated_at), time(item.last_seen) + (item.last_ip ? '\n' + item.last_ip : ''), item.app_version || '—'];
+      for (const value of cells) { const td = document.createElement('td'); if (value instanceof Node) td.append(value); else { td.textContent = value; td.style.whiteSpace = 'pre-line'; } tr.append(td); }
+      const actions = document.createElement('td'); const box = document.createElement('div'); box.className = 'row-actions';
+      const button = (label, handler, cls = '') => { const b = text(document.createElement('button'), label); b.className = cls; b.onclick = handler; box.append(b); };
+      button('Nhật ký', () => events(item).catch(error => notice(error.message, false)));
+      if (item.status === 'active') {
+        button('Cấp key mới', async () => {
+          const who = item.customer || 'khách này';
+          if (await ask('Cấp key mới cho ' + who + '?\nKey cũ …' + item.key_hint + ' sẽ bị thu hồi; máy cũ bị khóa ở lần kiểm tra kế tiếp.', { okLabel: 'Cấp key mới' }) === null) return;
+          await act(() => api('licenses/' + item.id + '/reissue', { method: 'POST', body: JSON.stringify({ reason: 'Đổi máy' }) }),
+            result => { showKey(result.key); return 'Đã thu hồi key …' + item.key_hint + ' và tạo key mới cho ' + who + '. Sao chép key ở khung tím phía trên.'; });
+        });
+        button('Thu hồi', async () => {
+          const reason = await ask('Lý do thu hồi key …' + item.key_hint + ' (' + (item.customer || 'không tên') + '):', { input: 'Vi phạm điều khoản', okLabel: 'Thu hồi', danger: true });
+          if (reason === null) return;
+          await act(() => api('licenses/' + item.id + '/revoke', { method: 'POST', body: JSON.stringify({ reason: reason || 'Thu hồi' }) }),
+            () => 'Đã thu hồi key …' + item.key_hint + '.');
+        }, 'danger');
+      } else {
+        // Only revoked keys can be removed; the event log keeps their history.
+        button('Xóa hẳn', async () => {
+          if (await ask('Xóa hẳn key …' + item.key_hint + ' (' + (item.customer || 'không tên') + ') khỏi danh sách?\nKhông hoàn tác được; nhật ký vẫn được giữ.', { okLabel: 'Xóa hẳn', danger: true }) === null) return;
+          await act(() => api('licenses/' + item.id + '/delete', { method: 'POST', body: '{}' }), () => 'Đã xóa key …' + item.key_hint + '.');
+        }, 'danger');
+      }
+      actions.append(box); tr.append(actions); rows.append(tr);
+    }
+  }
+
+  async function events(item) {
+    const { events } = await api('events' + (item ? '?license=' + item.id : ''));
+    $('events-title').textContent = item ? 'Nhật ký key …' + item.key_hint : 'Cảnh báo gần đây (máy khác, key thu hồi, key sai)';
+    const body = $('events'); body.replaceChildren();
+    for (const e of events) {
+      const tr = document.createElement('tr');
+      for (const value of [time(e.at), eventNames[e.type] || e.type, e.detail || '', e.ip || '']) tr.append(text(document.createElement('td'), value));
+      body.append(tr);
+    }
+    $('events-card').hidden = false; $('events-card').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showKey(key) { $('new-key-value').textContent = key; $('new-key').hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  async function login() {
+    token = $('token').value.trim() || token;
+    try { await load(); sessionStorage.setItem('cvAdminToken', token); $('login').hidden = true; $('app').hidden = false; }
+    catch (error) { $('login-error').textContent = error.message; $('login-error').hidden = false; }
+  }
+
+  $('login-btn').onclick = login;
+  $('token').onkeydown = e => { if (e.key === 'Enter') login(); };
+  $('create').onclick = async () => {
+    try {
+      const result = await api('licenses', { method: 'POST', body: JSON.stringify({ customer: $('customer').value, contact: $('contact').value, note: $('note').value }) });
+      showKey(result.key); ['customer', 'contact', 'note'].forEach(id => $(id).value = ''); load();
+    } catch (error) { notice(error.message, false); }
+  };
+  $('search').oninput = () => { clearTimeout(window.searchTimer); window.searchTimer = setTimeout(load, 300); };
+  $('refresh').onclick = () => load().catch(error => notice(error.message, false));
+  $('show-alerts').onclick = () => events(null).catch(error => notice(error.message, false));
+  $('events-close').onclick = () => { $('events-card').hidden = true; };
+  if (token) login();
+})();
+</script>
+</body>
+</html>

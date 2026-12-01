@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CloneVoice</AssemblyName>
+    <Version>0.5.0</Version>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RestorePackagesPath>../../work/packages</RestorePackagesPath>
+    <PublishTrimmed>false</PublishTrimmed>
+    <EnginePlain Condition="'$(EncryptEngine)' == 'true'">false</EnginePlain>
+    <EnginePlain Condition="'$(EnginePlain)' == ''">true</EnginePlain>
+    <LicenseServer Condition="'$(LicenseServer)' == ''">http://127.0.0.1:8787</LicenseServer>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="LicenseServer" Value="$(LicenseServer)" />
+    <AssemblyMetadata Include="ReleaseId" Value="$(ReleaseId)" Condition="'$(ReleaseId)' != ''" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Release builds embed the engine encrypted instead of shipping CloneVoice.Core.dll (see scripts/build-portable.ps1). -->
+    <ProjectReference Include="../CloneVoice.Core/CloneVoice.Core.csproj" Private="$(EnginePlain)" />
+    <PackageReference Include="NLayer" Version="3.0.0" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
+    <Content Include="ui/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="legal/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="presets/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/runtime-manifest.json" Link="assets/runtime-manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Encrypted release: engine + ui + legal + presets live only inside the embedded, encrypted archive. -->
+  <ItemGroup Condition="'$(EncryptEngine)' == 'true'">
+    <EmbeddedResource Include="$(EnginePayload)" LogicalName="CloneVoice.engine.bin" />
+    <Content Remove="ui/**/*" />
+    <Content Remove="legal/**/*" />
+    <Content Remove="presets/**/*" />
+  </ItemGroup>
+  <Target Name="RequireEnginePayload" BeforeTargets="Build" Condition="'$(EncryptEngine)' == 'true'">
+    <Error Condition="'$(EnginePayload)' == '' Or !Exists('$(EnginePayload)')" Text="EncryptEngine=true needs EnginePayload pointing to the packed engine." />
+    <Error Condition="'$(ReleaseId)' == ''" Text="EncryptEngine=true needs ReleaseId." />
+  </Target>
+  <Target Name="RemoveUnusedWebViewWpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

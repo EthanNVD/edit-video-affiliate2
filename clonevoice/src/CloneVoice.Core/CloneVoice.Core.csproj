@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesPath>../../work/packages</RestorePackagesPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NLayer" Version="3.0.0" />
+  </ItemGroup>
+  <!-- Release (encrypted) builds: the engine refuses to generate without a server-signed license. -->
+  <ItemGroup Condition="'$(EnforceLicense)' == 'true'">
+    <AssemblyMetadata Include="EnforceLicense" Value="true" />
+  </ItemGroup>
+</Project>

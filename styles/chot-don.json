@@ -1,0 +1,49 @@
+{
+  "name": "Chốt đơn",
+  "description": "Năng lượng cao: hook crash-zoom + jump-cut, phụ đề karaoke, đứng hình khoanh chất liệu, chụp liên thanh + giá đập xuống, mũi tên giỏ hàng.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "gap_between_lines": 0.2,
+  "tail": 0.8,
+  "beat_snap": true,
+  "badge_size": 64,
+  "marker_size": 96,
+  "grade": "eq=contrast=1.06:saturation=1.15:brightness=0.01,unsharp=5:5:0.7",
+  "fonts": {
+    "hook": "Segoe UI Black",
+    "caption": "Segoe UI Black",
+    "badge": "Segoe UI Bold"
+  },
+  "caption": {
+    "mode": "karaoke",
+    "max_words": 4,
+    "y": 1230,
+    "size": 84,
+    "color": "&H00FFFFFF",
+    "highlight": "&H0000E5FF",
+    "outline": 7,
+    "pop": true
+  },
+  "hook": {
+    "y": 330,
+    "size": 92,
+    "accent_color": "&H0000E5FF",
+    "accent_lines": [2],
+    "lead_zoom": true,
+    "stagger_ms": 140,
+    "flash": true
+  },
+  "flash_on_line_change": true,
+  "music": {
+    "file": "upbeat.wav",
+    "bpm": 118,
+    "volume": 0.20
+  },
+  "sfx": {
+    "start": "",
+    "before_cta": "",
+    "volume": 0.55
+  },
+  "loudness": -14
+}
