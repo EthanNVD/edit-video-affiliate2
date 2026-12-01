@@ -24,8 +24,7 @@ code tự tạo giọng đọc, cắt ghép, zoom, phụ đề, nhãn giá, SFX,
   chuyển cảnh xfade, karaoke, marker, price-slam, energy-arc; cắt bám phách nhạc; SFX luân phiên.
 
 ## Việc tiếp theo
-- **Giấy phép giọng:** OmniVoice là CC-BY-NC. Trước khi làm video bán hàng thật, đổi sang model cho phép thương mại
-  (VoxCPM2 Apache-2.0) hoặc giọng có giấy phép thương mại.
+- **Giấy phép giọng:** OmniVoice theo giấy phép CC-BY-NC. Repo này dùng cá nhân, offline, phi thương mại.
 - Mở khoá VieNeu-TTS (giọng chạy trên máy) và thử chất lượng.
 - Phong cách "Sang trọng" và "Review thật"; phong cách học từ video mẫu khi anh Thắng gửi.
 - Chia phụ đề không tách cụm từ khoá ("hoàn tiền"); lồng phụ đề khớp từng chữ bằng faster-whisper.

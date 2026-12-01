@@ -45,8 +45,7 @@ Chuyển thể từ video-shotcraft (Apache-2.0), viết lại cho video quay th
   (nạp model ~25 s); Linux chạy CPU, chậm hơn nhiều (theo số liệu của repo CloneVoice: 1 câu ngắn
   16 bước mất ~4 phút trên i5-10400F; máy yếu hơn thì lâu hơn nữa). Đổi giọng bằng
   `"voice": "<tên giọng>"` trong script.json (Hà My, Thu Trang, Bà Ngọc, Minh Khôi, Ông Hùng).
-  **Model OmniVoice là CC-BY-NC: chỉ dùng phi thương mại.** Video bán hàng affiliate là thương mại;
-  muốn dùng lâu dài nên đổi sang model cho phép thương mại (ví dụ VoxCPM2, Apache-2.0, có tiếng Việt).
+  Model OmniVoice theo giấy phép CC-BY-NC. Repo này dùng cá nhân, offline, phi thương mại.
   Repo này nên để ở chế độ riêng tư.
 - `edge` (tạm): giọng Microsoft NamMinh/HoaiMy, cần mạng, đôi khi bị ngắt (tự thử lại 5 lần).
 - `vieneu`: chạy trên máy. Cần `hf auth login` và bấm đồng ý ở huggingface.co/neuphonic/distill-neucodec
